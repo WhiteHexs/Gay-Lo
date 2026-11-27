@@ -1,0 +1,40 @@
+name: Build IPA
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cài XcodeGen
+        run: brew install xcodegen
+
+      - name: Tạo project Xcode
+        run: xcodegen generate
+
+      - name: Build (không ký)
+        run: |
+          xcodebuild \
+            -project TamAo.xcodeproj \
+            -scheme TamAo \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Đóng gói IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/TamAo.app Payload/
+          zip -qry TamAo.ipa Payload
+
+      - name: Tải IPA lên Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: TamAo-ipa
+          path: TamAo.ipa
