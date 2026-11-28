@@ -1,0 +1,55 @@
+name: TamAo
+
+options:
+  deploymentTarget:
+    iOS: "16.2"
+
+targets:
+  TamAo:
+    type: application
+    platform: iOS
+    sources:
+      - TamAo
+    dependencies:
+      - target: TamAoWidget
+        embed: true
+    info:
+      path: TamAo/Info.plist
+      properties:
+        CFBundleDisplayName: "Tâm Ảo"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tamao.crosshair
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+
+  TamAoWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - TamAoWidget
+      - TamAo/HUDAttributes.swift
+    info:
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tamao.crosshair.widget
+        PRODUCT_NAME: TamAoWidget
+        SWIFT_VERSION: "5.0"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
